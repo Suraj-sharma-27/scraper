@@ -1,0 +1,157 @@
+/* Reset and base styles */
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+:root{
+  --bg-dark-1: #07060a; /* deep near-black */
+  --bg-dark-2: #0f0d12; /* secondary */
+  --panel: rgba(255,255,255,0.03);
+  --glass-strong: rgba(255,255,255,0.06);
+  --muted: #d8d6e4;
+  --muted-2: rgba(255,255,255,0.8);
+  --accent-red: #ff3b3b; /* main red */
+  --accent-red-2: #ff6b6b; /* softer */
+  --accent-dark: #2b0b0b;
+  --glass-border: rgba(255,255,255,0.04);
+  --card-shadow: 0 12px 40px rgba(0,0,0,0.65);
+  --glass-frost: rgba(255,255,255,0.02);
+}
+
+body{
+  font-family: Inter, 'Segoe UI', system-ui, -apple-system, 'Helvetica Neue', Arial;
+  min-height: 100vh;
+  color: var(--muted-2);
+  background: radial-gradient(800px 400px at 10% 10%, rgba(40,6,10,0.7), transparent),
+              radial-gradient(900px 500px at 90% 90%, rgba(10,20,10,0.5), transparent),
+              linear-gradient(180deg, var(--bg-dark-1), var(--bg-dark-2));
+  -webkit-font-smoothing: antialiased;
+}
+
+.app{
+  max-width: 1200px;
+  margin: 28px auto;
+  padding: 28px;
+}
+
+/* Header */
+.app-header{ text-align:center; margin-bottom:30px }
+.app-header h1{
+  font-size: clamp(1.8rem, 3.6vw, 3.2rem);
+  color: #ffeef0; /* very light warm */
+  letter-spacing: -0.6px;
+  margin-bottom: 6px;
+}
+.app-header p{ color: rgba(255,235,238,0.75); font-size:1rem }
+
+/* Navigation */
+.main-navigation{ display:flex; gap:20px; align-items:center; justify-content:space-between; margin-bottom:18px }
+.nav-header .nav-title{ font-weight:800; color:#fff }
+.nav-links{ display:flex; gap:12px }
+.nav-link{ padding:12px 18px; border-radius:12px; background: rgba(255,255,255,0.02); color: rgba(255,255,255,0.9); border:1px solid rgba(255,255,255,0.02) }
+.nav-link.active{ background: linear-gradient(90deg, rgba(255,59,59,0.12), rgba(255,59,59,0.04)); border-color: rgba(255,59,59,0.12); box-shadow: 0 8px 20px rgba(0,0,0,0.6) }
+.nav-link-label{ font-weight:800; display:block }
+.nav-link-description{ font-size:0.88rem; color: rgba(255,255,255,0.72) }
+
+/* Results meta in header */
+.results-meta{ display:flex; gap:18px; align-items:center; color: rgba(255,255,255,0.75); font-size:0.95rem }
+
+/* Panels - glass effect */
+.panel{
+  background: linear-gradient(180deg, rgba(255,255,255,0.02), rgba(0,0,0,0.25));
+  border: 1px solid var(--glass-border);
+  border-radius: 14px;
+  padding: 20px;
+  box-shadow: var(--card-shadow);
+  backdrop-filter: blur(8px) saturate(120%);
+}
+
+.search-container{ display:block; margin-bottom:24px }
+
+/* Inputs */
+.input-group{ display:grid; gap:14px; margin-bottom:18px }
+.input-field label{ color: #ffefef; font-weight:700; margin-bottom:6px }
+.input-field input{
+  padding:14px 16px; border-radius:12px; border:1px solid rgba(255,255,255,0.03);
+  background: linear-gradient(180deg, rgba(0,0,0,0.35), rgba(255,255,255,0.01));
+  color: var(--muted-2); font-size:1rem; width:100%;
+}
+.input-field input::placeholder{ color: rgba(255,255,255,0.35) }
+.input-field input:focus{ outline:none; box-shadow: 0 8px 30px rgba(255,59,59,0.06); border-color: var(--accent-red) }
+
+.controls{ display:flex; gap:12px; align-items:center }
+.search-button{
+  flex:1; padding:14px 18px; border-radius:14px; border:none; cursor:pointer;
+  background: linear-gradient(90deg, var(--accent-red), var(--accent-red-2));
+  color: white; font-weight:800; letter-spacing:0.6px; font-size:1.05rem;
+}
+.muted-btn{ background: rgba(255,255,255,0.04); color: rgba(255,255,255,0.9); padding:12px 14px; border-radius:12px; border:1px solid rgba(255,255,255,0.02) }
+
+/* Suggestions */
+.suggestions-dropdown{ margin-top:12px; border-radius:10px; overflow:hidden }
+.suggestion-item{ padding:12px; cursor:pointer; border-bottom:1px solid rgba(255,255,255,0.02); display:flex; justify-content:space-between }
+.suggestion-item:hover{ background: rgba(255,59,59,0.04) }
+.suggestion-title{ font-weight:700; color:#fff }
+.suggestion-subtitle{ color: rgba(255,255,255,0.65); font-size:0.95rem }
+
+/* Results */
+.results-container{ margin-top:18px }
+.results-header{ padding:16px; border-radius:10px 10px 0 0; background: linear-gradient(90deg, rgba(10,6,6,0.65), rgba(6,6,6,0.4)); border-bottom:1px solid rgba(255,255,255,0.02); display:flex; align-items:center; justify-content:space-between }
+.results-header h2{ color: #fff; margin:0 }
+.results-sub{ color: rgba(255,255,255,0.7); font-size:0.95rem }
+
+/* Products Grid */
+.products-grid{ display:grid; grid-template-columns: repeat(auto-fill, minmax(260px, 1fr)); gap:20px; padding:18px }
+
+/* Product Card - glass panel */
+.product-card{
+  border-radius:14px; overflow:hidden; transition: transform 260ms ease, box-shadow 260ms ease;
+  background: linear-gradient(180deg, rgba(255,255,255,0.01), rgba(0,0,0,0.28));
+  border: 1px solid rgba(255,255,255,0.03);
+}
+.product-card:hover{ transform: translateY(-8px); box-shadow: 0 28px 60px rgba(0,0,0,0.7) }
+
+.product-image{ height:200px; display:flex; align-items:center; justify-content:center; background: linear-gradient(180deg, rgba(255,255,255,0.01), rgba(0,0,0,0.15)) }
+.product-image img{ max-width:86%; max-height:86%; object-fit:contain; transition: transform 360ms ease }
+.product-card:hover .product-image img{ transform: scale(1.06) }
+
+.product-info{ padding:14px 16px }
+.product-name{ font-size:1.05rem; font-weight:800; color: #fff; margin-bottom:6px }
+.product-brand{ color: rgba(255,255,255,0.72); font-size:0.92rem; margin-bottom:6px }
+.product-variant{ color: rgba(255,255,255,0.6); font-size:0.88rem; margin-bottom:10px }
+.product-meta{ color: rgba(255,255,255,0.72); font-size:0.92rem; margin-bottom:10px }
+
+.price-row{ display:flex; align-items:center; gap:12px; flex-wrap:wrap }
+.current-price{ font-size:1.22rem; font-weight:900; color: var(--accent-red); }
+.original-price{ color: rgba(255,255,255,0.45); text-decoration: line-through }
+
+.badge{ display:inline-block; padding:6px 8px; border-radius:999px; font-weight:700; font-size:0.78rem }
+.badge-offer{ background: linear-gradient(90deg, rgba(255,59,59,0.12), rgba(255,59,59,0.06)); color: #ffdede }
+.badge-stock{ background: rgba(12,120,60,0.12); color:#bff7d2 }
+
+.offer-tag{ display:inline-block; padding:6px 10px; border-radius:10px; font-weight:800; font-size:0.82rem; background: linear-gradient(90deg, rgba(255,59,59,0.12), rgba(255,59,59,0.04)); color: #ffecec; margin-top:8px }
+
+.product-status{ margin-top:10px }
+.product-status .availability.available{ color: #bff7d2; font-weight:800 }
+.product-status .availability.unavailable{ color: #ffb3b3; font-weight:800 }
+
+.product-footer{ margin-top:12px; display:flex; justify-content:space-between; align-items:center; gap:10px }
+.source-badge{ font-weight:800; color: rgba(255,255,255,0.85); background: rgba(255,255,255,0.02); padding:6px 10px; border-radius:999px }
+
+/* Skeleton + Spinner */
+.spinner{ width:48px; height:48px; border-radius:50%; border:4px solid rgba(255,255,255,0.06); border-top-color: var(--accent-red); animation: spin 1s linear infinite }
+@keyframes spin{ to{ transform: rotate(360deg) } }
+.skeleton-card{ height:320px; border-radius:12px; background: linear-gradient(90deg, rgba(255,255,255,0.01), rgba(255,255,255,0.02)); overflow:hidden }
+.skeleton-shimmer{ position:relative; width:100%; height:100%; background: linear-gradient(90deg, rgba(255,255,255,0.02), rgba(255,255,255,0.03), rgba(255,255,255,0.02)); animation: shimmer 1.4s infinite }
+@keyframes shimmer{ 0%{ background-position:-200% 0 } 100%{ background-position:200% 0 } }
+
+/* Responsive tweaks */
+@media (max-width:900px){ .app{ padding:18px } .products-grid{ grid-template-columns: repeat(2, 1fr) } }
+@media (max-width:600px){ .products-grid{ grid-template-columns: 1fr } .product-image{ height:180px } }
+
+@media (max-width:720px){ .main-navigation{ flex-direction:column; align-items:flex-start; gap:10px } .nav-links{ flex-wrap:wrap } }
+

@@ -1,0 +1,65 @@
+# Node
+node_modules/
+
+# Client node modules
+client/node_modules/
+
+# Build outputs
+dist/
+build/
+client/dist/
+client/build/
+
+# Logs
+logs
+*.log
+npm-debug.log*
+pnpm-debug.log*
+yarn-debug.log*
+yarn-error.log*
+
+# Environment files
+.env
+.env.*
+
+# OS files
+.DS_Store
+Thumbs.db
+
+# IDE/editor
+.vscode/
+.idea/
+*.suo
+*.ntvs*
+*.njsproj
+*.sln
+
+# Misc
+*.tgz
+coverage/
+
+# Lockfiles
+package-lock.json
+yarn.lock
+
+# Temporary
+tmp/
+temp/
+
+# Puppeteer / headless browsers
+*.local-chromium
+
+# Misc binaries
+*.exe
+*.dll
+
+# Test artifacts
+test-results/
+
+# Ignore compiled TypeScript outputs if present
+**/*.js
+**/*.js.map
+
+# Keep README and package.json tracked
+!README.md
+!package.json
